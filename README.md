@@ -1,4 +1,29 @@
-# GitHub Repository Bootstrap
+# RotatingAssetHealthMesh
+
+**Status: candidate — product readiness is deferred.**
+
+RotatingAssetHealthMesh is a proposed hardware-plus-SaaS condition-monitoring concept for rotating industrial equipment. The initial direction combines vibration, magnetic-field, temperature, and motor-current sensing with a possible progression toward fault-pattern detection, failure prediction, maintenance decision support, and later remaining-useful-life/root-cause analysis.
+
+This repository is a prepared engineering foundation only. It does not ingest industrial telemetry, diagnose equipment faults, predict failures, calculate remaining useful life, or recommend maintenance actions. No sensor hardware, calibrated installation, operator pilot, labeled fault history, or validated baseline is connected.
+
+## Product readiness boundary
+
+Product implementation and hardware deployment remain deferred until the project has:
+- A named accountable owner and first asset operator/design partner; selected asset type, model, and operating regime.
+- Sensor specifications, placement, calibration, environmental ratings, sampling, edge/gateway, and industrial protocol requirements.
+- Hardware manufacturing, installation, maintenance, replacement, cybersecurity, and functional-safety responsibilities.
+- Lawful telemetry and maintenance-history data rights, data quality, time alignment, asset identity, and retention.
+- Representative normal/fault operating data with traceable labels, fault taxonomy, and known limitations.
+- Baselines and measurable thresholds for alert precision/recall, false alarms, warning lead time, downtime, and maintenance cost.
+- Safe alerting and human maintenance approval; no autonomous equipment control or safety interlock behavior without a separately validated safety case.
+- Reproducible sensor/edge/cloud tests, failure-mode analysis, security testing, and independent pilot validation.
+- Evidence of non-overlap with existing industrial condition-monitoring capabilities and an approved hardware support, deployment, distribution, and naming strategy.
+
+**Naming status:** RotatingAssetHealthMesh is provisional and not legally or commercially cleared.
+
+Do not use this repository to control machinery, bypass protective systems, or claim predictive accuracy. No sensor accuracy, fault-detection performance, safety certification, or operational savings is claimed.
+
+---
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 
