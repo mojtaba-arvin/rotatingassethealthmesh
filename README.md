@@ -57,6 +57,10 @@ The Skills define portable contracts; target repositories retain their own gover
 
 ## Personal-first; Organization capabilities are optional
 
+**No Organization is required** for a Personal-owned repository; the standard baseline and target-local Task-v1 workflow support Personal-owned repositories.
+
+
+
 - **Personal account:** the baseline, governance, bootstrap scripts, and target-local Task-v1 workflow support Personal-owned repositories.
 - **Organization account:** the same baseline works in an Organization. The standard Gateway path supports both Personal and Organization-owned destinations. Gateway verifies the initiating human's effective `admin` role, including inherited grants, before dispatching initialization.
 - **No Organization dependency:** Bootstrap neither requires an Organization nor uses Organization Projects. Organization Projects v2 (GH-018) is a separate, optional Gateway capability; it is not installed or configured by this template.
