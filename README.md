@@ -1,128 +1,51 @@
-# GitHub Repository Bootstrap
+# RotatingAssetHealthMesh
 
-[GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
+**Status: candidate; product readiness and implementation are deferred.**
 
-**A GitHub-native foundation for repository standards and agent work recovery—without surrendering repository ownership to an external control plane.**
+RotatingAssetHealthMesh is a proposed hardware-plus-software condition-monitoring product for rotating industrial equipment. Its concept combines vibration, magnetic-field, temperature, and motor-current sensing, with a possible progression toward fault-pattern detection, failure prediction, maintenance decision support, and later remaining-useful-life (RUL) and root-cause analysis.
 
-A conventional repository template solves the first day of a project. Bootstrap addresses two harder lifecycle problems: safely evolving shared engineering standards, and giving AI agents durable, recoverable work state without introducing an external state service or transferring repository ownership.
+This repository currently provides a prepared engineering foundation and product documentation only. It does **not** ingest industrial telemetry, diagnose equipment faults, predict failures, calculate RUL, or recommend maintenance actions. No sensor hardware, calibrated installation, operator pilot, labeled fault history, or validated performance baseline is connected.
 
-This repository is both the maintained implementation and the canonical GitHub template source. It supports three deliberate workflows:
+## Product boundary and readiness
 
-- **Initialize** new repositories from a reusable engineering baseline.
-- **Adopt** existing repositories through read-only assessment and a reviewable pull request, without recreating the project.
-- **Update** shared, explicitly managed files from an immutable Bootstrap revision through a deterministic plan and destination pull request.
+The product remains deferred until the following are evidenced:
 
-The design is ownership-aware: shared files can evolve, while project-owned files, owner-managed settings, and independently managed components remain outside the updater's write authority.
+- A named accountable owner and first asset operator/design partner, with selected asset type, model, and operating regime.
+- Sensor specifications, placement, calibration, environmental ratings, sampling, edge/gateway architecture, and industrial protocol requirements.
+- Clear responsibility for hardware manufacturing, installation, maintenance, replacement, cybersecurity, and functional safety.
+- Lawful rights to telemetry and maintenance-history data, with defined data quality, time alignment, asset identity, and retention.
+- Representative normal and fault operating data with traceable labels, a fault taxonomy, and documented limitations.
+- Baselines and measurable acceptance thresholds for alert precision/recall, false alarms, warning lead time, downtime, and maintenance cost.
+- Human approval for maintenance decisions. Autonomous equipment control and safety-interlock behavior are out of scope without a separately validated safety case.
+- Reproducible sensor/edge/cloud tests, failure-mode analysis, security testing, and independent pilot validation.
+- Evidence of non-overlap with adjacent portfolio products and an approved hardware-support, deployment, distribution, and naming strategy.
 
-## Why this exists
+## What this repository does not claim
 
-Templates are useful scaffolding, but copying files does not provide a safe update lifecycle. A broad synchronization script can overwrite project-specific decisions; a mandatory central service can make otherwise independent repositories operationally dependent on it. Bootstrap takes a different approach: versioned shared capabilities, explicit file ownership, conflict detection, reviewed changes, and destination-owned acceptance.
+- No validated sensor accuracy or fault-detection performance.
+- No failure-prediction or remaining-useful-life accuracy.
+- No safety certification, production deployment, or operational savings.
+- No autonomous machinery control or replacement of existing protective systems.
 
-## Engineering principles
+## Naming
 
-- **Independent repositories:** a destination remains buildable and maintainable without a live dependency on Bootstrap or Gateway.
-- **Explicit ownership:** only paths marked `bootstrap-managed` are eligible for shared updates.
-- **Immutable inputs:** updates use a pinned 40-character source commit rather than a floating branch.
-- **Plan before mutation:** preview and apply are separate; stale state, digest mismatches, and conflicts stop the operation.
-- **Pull-request governance:** changes are proposed on a branch, checked by the destination's own CI, and merged by its maintainers.
-- **Verified outcomes:** the updater reads back the resulting PR head and checks the expected file content and modes.
-- **Repository-native agent recovery:** one machine-owned Issue stores a compact recovery index; one destination-owned workflow is the only writer; agents read the state and resume exact work rather than publishing competing snapshots.
+**RotatingAssetHealthMesh is provisional.** Trademark, domain, package-registry, social-handle, and commercial clearance have not been established. Do not treat the repository slug as a cleared product brand.
 
-## Repository-native Agent coordination and recovery
+## Documentation
 
-Agents can crash, lose context, or run concurrently. Bootstrap does not solve that by adding an Agent Manager, State Server, database, or external queue. The destination repository owns its own recovery state:
+- [Product positioning, scope, and readiness gates](docs/project-positioning.md)
+- [Security reporting policy](SECURITY.md)
 
-![Pending Work lifecycle for AI agents](website/public/repository-bootstrap-800-light.gif)
+Product implementation and hardware deployment require a separate evidence-backed readiness decision. The authorization to create this repository is not product-release approval.
 
-*The diagram shows how agents discover, claim, resume, and hand off repository-owned work through the Pending Work index.*
 
-- **One state record:** a dedicated open GitHub Issue (`chore: bootstrap pending-work state`, labeled `bootstrap:state`) stores a compact, schema-validated index of relevant Issue/branch/PR relationships.
-- **One canonical writer:** the destination-owned `pending-actions.yml` workflow creates, rebuilds, repairs, and verifies that Issue. Agents are readers; they must not edit its title, label, or body.
-- **Event-driven refresh:** relevant Issue, PR, and issue-linked branch events trigger refreshes; a scheduled refresh repairs missed event paths. Each refresh rebuilds the snapshot from current GitHub state instead of applying event deltas.
-- **Serialized publication:** the writer uses a repository-scoped GitHub Actions concurrency group that serializes refresh publication without cancelling the active run.
-- **Deterministic claims:** agents converge on `<type>/issue-N`, where type is derived from the Issue title. Only a genuinely unrecoverable task uses `<same-type>/issue-N-recovery-K`. GitHub's atomic create-ref operation is the claim boundary; an existing ref is read back and reused, never overwritten or replaced with an alternate name.
-- **Fail-closed recovery:** ambiguous or unknown Issue/branch/PR relationships are not guessed. Partial collection coverage never proves absence; stale and orphaned work is surfaced for inspection, not automatically deleted.
+---
 
-This makes recovery independent of an individual agent's memory. A replacement agent can read the repository-owned index and continue from the recorded refs, while the repository retains the only write authority for the shared snapshot. The index is eventually consistent—not a transactional event ledger—and the design does not promise zero duplicate risk during the refresh gap. See [Pending Work Recovery and Auto-merge Lifecycle](docs/architecture/pending-work-recovery.md) for triggers, schema, permissions, consistency limits, and recovery rules.
+## Inherited repository engineering baseline (not product capabilities)
 
-## Product scope
+The sections below document the public GitHub Repository Bootstrap baseline retained in this destination. They describe repository creation, safe baseline maintenance, agent guidance, and repository operations—not RotatingAssetHealthMesh product features or implementation claims.
 
-See [project positioning and repository metadata](docs/project-positioning.md) for the product problem, intended audience, evidence-based category positioning, and recommended GitHub About metadata.
-
-The product is a **repository template with safe maintenance and repository-native agent recovery**, not a repository fleet manager or autonomous agent runtime.
-
-- Each destination repository remains independent and does not need this repository or the Gateway at runtime.
-- Shared updates are limited to explicitly `bootstrap-managed` paths.
-- Project-owned and owner-managed files/settings are preserved.
-- Shared changes are pinned, reviewed in a destination pull request, and validated by that destination's own CI.
-- Agent recovery requires no external database, hosted state server, fleet dashboard, or external queue. GitHub Issues and Actions provide the repository-local state and serialized writer path.
-- A configured Gateway may optionally handle privileged cross-repository operations; it is not the writer or storage layer for the Pending Work snapshot.
-
-See [the accepted template maintenance architecture](docs/architecture/template-maintenance.md), [existing-repository adoption architecture](docs/architecture/bootstrap-adoption-architecture.md), [adoption program #149](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/149), and [template maintenance issue #19](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/19).
-
-## Create a new repository
-
-1. Open this repository and choose **Use this template → Create a new repository**.
-2. Select the destination owner (Personal account or Organization), name, and visibility. Personal-owned repositories are fully supported; no Organization is required.
-3. Create the repository. GitHub copies default-branch files into a new repository with fresh, unrelated Git history.
-4. Have the configured central Gateway initialize the destination. The agent submits a Gateway request; Gateway verifies the human requester's effective `admin` permission and dispatches the destination-owned **Initialize template repository** workflow at the exact current default-branch SHA. No local clone, local `gh auth`, or manual Actions dispatch is required. Set `preview_only=true` for a read-only preview.
-5. Review and merge the initialization PR. It updates destination identity/provenance, enrolls the Gateway-verified administrator as the initial Task-v1 actor, and clears copied source verification evidence. It does not push directly to the default branch.
-6. After the initialization PR's exact-head `PR gate` succeeds, have a repository administrator run the Bootstrap administration reconciler with that exact PR-head SHA. It installs and reads back the active all-branches naming Ruleset, protected semantic-version tag Ruleset, and main governance Ruleset. A template copy or initialization PR alone never configures GitHub administration.
-7. Replace project-specific README sections and review `AGENTS.md`, issue/PR templates, workflows, and engineering policy. Keep only checks that match the new project's real build/test conventions.
-8. Ensure GitHub Actions is enabled and the configured Gateway App installation includes the destination. If the App is configured for selected repositories, include the new destination. GitHub template creation does not copy Actions settings or App installations.
-9. Verify the destination's own CI, rulesets, branch protection, token permissions, and task-v1 behavior before describing it as operational.
-
-### Trusted actor security boundary
-
-The Gateway initialization path uses correlated Issues from the same trusted human. Gateway verifies effective repository `admin` permission and injects actor identity and source Issue context into the destination workflow; the caller cannot spoof those values. The destination verifies both Gateway results, freshness, exact target run/SHA, Gateway App identity, and workflow dispatcher identity before creating the initialization PR.
-
-The numeric GitHub user ID entries in `.github/agent-policy.json` authorize Task-v1 execution only. They do not restrict ordinary repository collaboration, agent-assisted development through normal PRs, or PR merging; those remain governed by GitHub permissions and rulesets. Additional actors are changed through a reviewed PR that updates policy and manifest allowlists together. For a Personal-owned repository, the Task-v1 workflow also adds the authenticated repository owner to a job-local runtime policy copy only when the GitHub event reports owner type `User` and the actor ID exactly matches the repository owner ID. That runtime authorization does not persist the ID or modify the canonical policy/manifest. Organization owners/admins and non-owner actors are not automatically authorized by this runtime path.
-
-### Emergency local fallback
-
-The local initializer is an emergency/developer fallback only. It requires a clone and authenticated GitHub CLI session; it does not provide Gateway identity attestation.
-
-```bash
-gh repo clone OWNER/NEW-REPOSITORY
-cd NEW-REPOSITORY
-bash scripts/github-repository-bootstrap/initialize-template.sh
-bash scripts/github-repository-bootstrap/initialize-template.sh --apply
-```
-
-It uses Git, Python 3, and the standard library only. It does not install third-party packages.
-
-## Adoption overview
-
-Repositories that were not created from this template can adopt Bootstrap without being recreated. Adoption inventories the destination at an exact commit, produces a read-only plan, and proposes compatible Bootstrap capabilities plus a destination-specific manifest through one reviewable PR. Existing project-owned files and stronger governance are preserved; conflicts are reported rather than overwritten. After the adoption PR is merged, future Skills and baseline updates use the same pinned, PR-oriented template updater described below. Existing repositories can be retrofitted through the `bootstrap-adoption` Agent Skill using the authenticated GitHub integration; no destination clone or local GitHub CLI is required. See the [adoption architecture](docs/architecture/bootstrap-adoption-architecture.md) and [tracking epic #149](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/149). The shared Connector/Gateway execution contract is documented in [adoption-execution-contract.md](docs/architecture/adoption-execution-contract.md); Gateway repository installation is part of the same Bootstrap adoption PR; central App-backed API capabilities are still reported as unverified until their exact live acceptance passes.
-
-## Migrate an existing Bootstrap manifest
-
-If adoption preview reports `MIGRATION_REQUIRED`, use the registered remote manifest migration. Preview is read-only:
-
-```bash
-make template-migrate TARGET_REPOSITORY=OWNER/REPOSITORY SOURCE_SHA=FULL_40_CHARACTER_BOOTSTRAP_COMMIT_SHA
-```
-
-After reviewing a ready plan, create a PR that changes only the destination manifest:
-
-```bash
-make template-migrate TARGET_REPOSITORY=OWNER/REPOSITORY SOURCE_SHA=FULL_40_CHARACTER_BOOTSTRAP_COMMIT_SHA APPLY=true
-```
-
-The migration supports only the registered v1-to-v2 transition. It validates the legacy schema, current component compatibility, repository identity, and any existing trusted-actor allowlist against the target agent policy. It clears old verification evidence because a schema migration is not fresh proof about the destination. Unknown/future schemas and inconsistent policy state fail closed. After the migration PR is merged, use the Gateway-owned Template Update Preview/Apply API for future shared updates; no target-local update runner is required.
-
-## What the template provides
-
-- Portable Engineering Baseline v1 and its validators.
-- Agent guidance and an optional read-only target-local Task-v1 workflow.
-- Destination-owned, Gateway-dispatched initialization with human-admin attestation, preview mode, and issue-linked PR creation.
-- Root-level Issue Forms, a PR template, and a security reporting policy.
-- Issue/PR governance checks, branch and commit-message validators.
-- A schema-v2 manifest with explicit desired, observed, applied, migration, and ownership state.
-- Read-only observation/audit/planning and safe local creation of missing managed files.
-- Tests and operator/architecture documentation.
-
-A generated repository is a starting point, not a claim that its settings, CI, or application are already operational.
+The public Bootstrap source supports GitHub's **Use this template** flow. This destination is not the Bootstrap source template. **Template enabled** refers to the public source repository's template setting; this destination is a consumer repository, not the source template.
 
 ## Shared public Agent Skills
 
@@ -132,17 +55,11 @@ This repository maintains 16 canonical public Agent Skills spanning GitHub opera
 
 The Skills define portable contracts; target repositories retain their own governance and stronger controls. Gateway-specific privileged-operation procedures remain owned by the [GitHub Agent Gateway](https://github.com/mojtaba-arvin/github-agent-gateway).
 
-## What GitHub does not copy
-
-GitHub template creation copies repository contents, not operational state. It does not copy:
-
-- Issues, pull requests, discussions, comments, milestones, Projects, releases, tags, or Git history.
-- Branch protection, rulesets, Actions settings, environments, secrets, variables, webhooks, deploy keys, installed GitHub Apps, or external CI connections.
-- Collaborators, teams, Organization membership, or other access grants.
-
-Configure these independently in each destination. Never place credentials or owner-specific identity values in reusable template files. See [GitHub's template repository documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
-
 ## Personal-first; Organization capabilities are optional
+
+The standard baseline and target-local Task-v1 workflow support Personal-owned repositories; no Organization is required.
+
+
 
 - **Personal account:** the baseline, governance, bootstrap scripts, and target-local Task-v1 workflow support Personal-owned repositories.
 - **Organization account:** the same baseline works in an Organization. The standard Gateway path supports both Personal and Organization-owned destinations. Gateway verifies the initiating human's effective `admin` role, including inherited grants, before dispatching initialization.
@@ -151,6 +68,16 @@ Configure these independently in each destination. Never place credentials or ow
 - **No ownership coupling:** template owner, Gateway operator, and destination owner are independent.
 
 For public-upstream Gateway operations, only verified public targets are eligible. Private targets must not send identifiers or operational data to a public Issue Inbox; use an appropriately private operator-controlled Gateway instance if central Gateway operations are needed.
+
+### Trusted actor and fallback boundaries
+
+The numeric GitHub user ID entries in `.github/agent-policy.json` authorize Task-v1 execution only; they do not restrict ordinary repository collaboration or PR merging.
+
+The local initializer is an emergency/developer fallback only. It does not provide Gateway identity attestation and is not the normal initialization path.
+
+## Adoption overview
+
+Repositories that were not created from this template can adopt Bootstrap without being recreated. Adoption inventories the destination at an exact commit, produces a read-only plan, and proposes compatible Bootstrap capabilities plus a destination-specific manifest through one reviewable PR. Existing project-owned files and stronger governance are preserved; conflicts are reported rather than overwritten. After the adoption PR is merged, future Skills and baseline updates use the same pinned, PR-oriented template updater described below. Existing repositories can be retrofitted through the `bootstrap-adoption` Agent Skill using the authenticated GitHub integration; no destination clone or local GitHub CLI is required. See the [adoption architecture](docs/architecture/bootstrap-adoption-architecture.md) and [tracking epic #149](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/149). The shared Connector/Gateway execution contract is documented in [adoption-execution-contract.md](docs/architecture/adoption-execution-contract.md); Gateway repository installation is part of the same Bootstrap adoption PR; central App-backed API capabilities are still reported as unverified until their exact live acceptance passes.
 
 ## Run an adoption preview
 
@@ -269,11 +196,6 @@ python3 scripts/validate_component_compatibility.py
 
 See [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [repository governance](docs/repository-governance.md), and [template maintenance architecture](docs/architecture/template-maintenance.md).
 
-## Template source status
-
-**Template enabled.** The GitHub repository-template setting is enabled on this source repository. Use **Use this template** to create a new project.
-
-
 ## Gateway installation and operation model
 
 Bootstrap installs a **target-local, read-only task-v1** workflow for `inspect`, `test`, and `build`. This is not the central Gateway administration API and cannot delete branches/refs, manage rulesets, or perform other privileged GitHub operations.
@@ -281,14 +203,6 @@ Bootstrap installs a **target-local, read-only task-v1** workflow for `inspect`,
 Privileged operations use the operator-configured central GitHub Agent Gateway repository's Issue Inbox and its GitHub App. **A dedicated Gateway ChatGPT tool, MCP server, or connector is not required.** An agent submits and reads the request through ordinary authenticated GitHub Issue create/read operations in the configured Gateway repository; GitHub Actions and the Gateway App execute the registered privileged operation. A missing direct connector mutation is therefore a routing signal to Gateway, not a tooling blocker. The operator's App must be installed on each target repository with the minimum permissions required. App credentials stay in the Gateway repository and are never copied into targets.
 
 The exact routing, visibility checks, request envelope, result verification, and GH-005 guarded ref-deletion procedure are documented in [Gateway operation routing](docs/gateway-operation-routing.md). Template adopters must configure their own Gateway locator and App installation; no upstream operator's Gateway instance is assumed.
-
-
-## Release lifecycle and compatibility
-
-Bootstrap and Gateway have independent version streams. The machine-readable compatibility matrix records the current immutable component pins and explicitly supported version pairs; a release tag points to the final release-metadata commit, which can differ from the component source snapshot SHA. Development releases remain pre-releases and are not stable-channel installations.
-
-See the [release lifecycle](docs/release-lifecycle.md), [versioning and compatibility policy](docs/versioning-policy.md), [tag governance](docs/architecture/version-tag-governance.md), and [component compatibility matrix](component-compatibility.json).
-
 
 ## Pending Work and Auto-merge
 
