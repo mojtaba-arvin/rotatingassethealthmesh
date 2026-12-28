@@ -57,7 +57,7 @@ The Skills define portable contracts; target repositories retain their own gover
 
 ## Personal-first; Organization capabilities are optional
 
-**No Organization is required** for a Personal-owned repository; the standard baseline and target-local Task-v1 workflow support Personal-owned repositories.
+The standard baseline and target-local Task-v1 workflow support Personal-owned repositories; no Organization is required.
 
 
 
