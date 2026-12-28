@@ -45,7 +45,7 @@ Product implementation and hardware deployment require a separate evidence-backe
 
 The sections below document the public GitHub Repository Bootstrap baseline retained in this destination. They describe repository creation, safe baseline maintenance, agent guidance, and repository operations—not RotatingAssetHealthMesh product features or implementation claims.
 
-The public Bootstrap source supports GitHub's **Use this template** flow. This destination is not the Bootstrap source template.
+The public Bootstrap source supports GitHub's **Use this template** flow. This destination is not the Bootstrap source template. **Template enabled** refers to the public source repository's template setting; this destination is a consumer repository, not the source template.
 
 ## Shared public Agent Skills
 
