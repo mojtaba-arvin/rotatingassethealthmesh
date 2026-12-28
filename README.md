@@ -65,6 +65,12 @@ The Skills define portable contracts; target repositories retain their own gover
 
 For public-upstream Gateway operations, only verified public targets are eligible. Private targets must not send identifiers or operational data to a public Issue Inbox; use an appropriately private operator-controlled Gateway instance if central Gateway operations are needed.
 
+### Trusted actor and fallback boundaries
+
+The numeric GitHub user ID entries in `.github/agent-policy.json` authorize Task-v1 execution only; they do not restrict ordinary repository collaboration or PR merging.
+
+The local initializer is an emergency/developer fallback only. It does not provide Gateway identity attestation and is not the normal initialization path.
+
 ## Adoption overview
 
 Repositories that were not created from this template can adopt Bootstrap without being recreated. Adoption inventories the destination at an exact commit, produces a read-only plan, and proposes compatible Bootstrap capabilities plus a destination-specific manifest through one reviewable PR. Existing project-owned files and stronger governance are preserved; conflicts are reported rather than overwritten. After the adoption PR is merged, future Skills and baseline updates use the same pinned, PR-oriented template updater described below. Existing repositories can be retrofitted through the `bootstrap-adoption` Agent Skill using the authenticated GitHub integration; no destination clone or local GitHub CLI is required. See the [adoption architecture](docs/architecture/bootstrap-adoption-architecture.md) and [tracking epic #149](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/149). The shared Connector/Gateway execution contract is documented in [adoption-execution-contract.md](docs/architecture/adoption-execution-contract.md); Gateway repository installation is part of the same Bootstrap adoption PR; central App-backed API capabilities are still reported as unverified until their exact live acceptance passes.
